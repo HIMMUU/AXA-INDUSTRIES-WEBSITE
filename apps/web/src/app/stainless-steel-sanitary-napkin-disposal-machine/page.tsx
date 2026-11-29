@@ -13,17 +13,36 @@ export const metadata: Metadata = {
   title: 'Stainless Steel Sanitary Napkin Disposal Machine SND 100 | AXA Industries',
   description: 'AXA SND 100 stainless steel sanitary napkin disposal machine with SS 202/304 body options, push-button operation and up to 100 napkins per day capacity.',
   alternates: { canonical },
+  keywords: [
+    'stainless steel sanitary napkin disposal machine',
+    'stainless steel sanitary napkin incinerator',
+    'SND 100',
+    'AXA SND 100',
+    'sanitary napkin disposal machine 100 capacity',
+    'push button sanitary napkin incinerator',
+    'SS 202 sanitary napkin disposal machine',
+    'SS 304 sanitary napkin incinerator'
+  ],
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
+  authors: [{ name: 'AXA Industries' }],
+  category: 'Institutional Hygiene Equipment',
   openGraph: {
     type: 'website',
     url: canonical,
     title: 'AXA SND 100 Stainless Steel Sanitary Napkin Disposal Machine',
     description: 'Durable stainless steel menstrual-waste incinerator with push-button operation and separate ash collection tray.',
-    images: [{ url: 'https://axaindustries.com/images/snd-100/snd-100-product.png', width: 800, height: 800, alt: 'AXA SND 100 stainless steel sanitary napkin disposal machine' }]
+    images: [{ url: 'https://axaindustries.com/images/snd-100/stainless-snd-100-hero.png', alt: 'AXA SND 100 stainless steel sanitary napkin disposal machine' }]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AXA SND 100 Stainless Steel Sanitary Napkin Disposal Machine',
+    description: 'SS 202/304 body, push-button operation and up to 100 napkins per day capacity.',
+    images: ['https://axaindustries.com/images/snd-100/stainless-snd-100-hero.png']
   }
 };
 
 const gallery = [
-  ['/images/snd-100/snd-100-product.png', 'AXA SND 100 stainless steel sanitary napkin disposal machine product view'],
+  ['/images/snd-100/stainless-snd-100-hero.png', 'AXA SND 100 stainless steel sanitary napkin disposal machine product view'],
   ['/images/snd-100/snd-100-front.png', 'AXA SND 100 sanitary napkin incinerator front view'],
   ['/images/snd-100/snd-100-installed.png', 'AXA SND 100 sanitary napkin disposal machine installed view'],
   ['/images/snd-100/snd-100-side.png', 'AXA SND 100 stainless steel disposal machine side view'],
@@ -86,9 +105,37 @@ const structuredData = {
       brand: { '@type': 'Brand', name: 'AXA INDUSTRIES' },
       category: 'Sanitary Napkin Disposal Machine',
       model: 'SND 100',
+      sku: 'AXA-SND-100',
+      manufacturer: { '@type': 'Organization', name: 'AXA Industries', url: 'https://axaindustries.com/' },
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Daily capacity', value: 'Up to 100 sanitary napkins' },
+        { '@type': 'PropertyValue', name: 'Body material', value: 'Stainless steel' },
+        { '@type': 'PropertyValue', name: 'Steel grade', value: 'SS 202 / SS 304, as selected' },
+        { '@type': 'PropertyValue', name: 'Operation', value: 'Push-button operated' },
+        { '@type': 'PropertyValue', name: 'Ash collection', value: 'Separate ash tray' }
+      ],
       description: 'Push-button stainless steel sanitary napkin disposal machine with up to 100 napkins per day capacity, built-in heating element and separate ash tray.',
       image: gallery.map(([src]) => `https://axaindustries.com${src}`),
       url: canonical
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: 'Stainless Steel Sanitary Napkin Disposal Machine SND 100',
+      description: 'AXA SND 100 stainless steel sanitary napkin disposal machine for institutional menstrual-waste management.',
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': 'https://axaindustries.com/#website' },
+      about: { '@id': `${canonical}#product` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://axaindustries.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://axaindustries.com/products' },
+        { '@type': 'ListItem', position: 3, name: 'Stainless Steel SND 100', item: canonical }
+      ]
     },
     {
       '@type': 'FAQPage',

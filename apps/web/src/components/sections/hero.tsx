@@ -76,7 +76,7 @@ const HERO_SLIDES: CarouselSlide[] = [
     heading: 'STAINLESS SND',
     subheading: 'Stainless Steel Sanitary Napkin Disposal Machine',
     caption: '04 — Model SND 100',
-    image: '/images/snd-100/snd-100-product.png',
+    image: '/images/snd-100/stainless-snd-100-hero.png',
     slug: 'stainless-steel-sanitary-napkin-disposal-machine',
     category: 'Stainless Steel Disposal',
     price: 'Quote on Request',

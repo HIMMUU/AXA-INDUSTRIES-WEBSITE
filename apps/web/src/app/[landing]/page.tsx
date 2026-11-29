@@ -545,7 +545,7 @@ export default async function SeoLandingPage({
             <section className="grid items-center gap-8 rounded-3xl border border-rose-500/20 bg-rose-500/5 p-5 sm:p-8 lg:grid-cols-2">
               <div className="relative aspect-square overflow-hidden rounded-2xl bg-white">
                 <Image
-                  src="/images/snd-100/snd-100-product.png"
+                  src="/images/snd-100/stainless-snd-100-hero.png"
                   alt="AXA SND 100 stainless steel sanitary napkin disposal machine"
                   width={800}
                   height={800}
@@ -565,6 +565,12 @@ export default async function SeoLandingPage({
                     <span key={label} className="rounded-full border border-rose-500/20 bg-white px-3 py-1.5 dark:bg-white/5">{label}</span>
                   ))}
                 </div>
+                <Link
+                  href="/stainless-steel-sanitary-napkin-disposal-machine"
+                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-bold text-white hover:bg-rose-500"
+                >
+                  View stainless steel SND 100 <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </section>
           )}

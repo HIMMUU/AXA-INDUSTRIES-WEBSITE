@@ -20,7 +20,7 @@ const products = [
     category: 'Sanitary napkin disposal',
     description:
       'A stainless steel SND 100 push-button disposal machine with up to 100 napkins per day capacity.',
-    image: '/images/snd-100/snd-100-product.png',
+    image: '/images/snd-100/stainless-snd-100-hero.png',
     alt: 'AXA SND 100 stainless steel sanitary napkin disposal machine',
     href: '/stainless-steel-sanitary-napkin-disposal-machine'
   }
