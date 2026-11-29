@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { CldImage } from 'next-cloudinary';
 import { Product, MACHINE_PRICING } from '@axa/types';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
@@ -43,7 +43,7 @@ interface SanitaryDisposalB2BPageProps {
 }
 
 export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProps) {
-  const [activeGallery, setActiveGallery] = useState<'main' | 'front' | 'left' | 'side' | 'angle'>('main');
+  const [activeGallery, setActiveGallery] = useState<'main' | 'front' | 'left' | 'installed'>('main');
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [showQuoteModal, setShowQuoteModal] = useState(false);
 
@@ -115,11 +115,10 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
   };
 
   const galleryImages = {
-    main: '/images/snd-100/snd-100-product.png',
-    front: '/images/snd-100/snd-100-front.png',
-    left: '/images/snd-100/snd-100-installed.png',
-    side: '/images/snd-100/snd-100-side.png',
-    angle: '/images/snd-100/snd-100-angle.png'
+    main: 'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458267/mainsnd_mle9pt.jpg',
+    front: 'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458267/frrontsnd_qypbta.jpg',
+    left: 'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458267/left_snd_ozcmjm.jpg',
+    installed: 'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458268/installsnd_ifajcr.png'
   };
 
   return (
@@ -183,7 +182,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-neutral-950 dark:text-white leading-[1.15]">
-                  AXA SND 100.<br />
+                  Safe Disposal. <br />
                   <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 bg-clip-text text-transparent">
                     Clean Washrooms.
                   </span> <br />
@@ -191,7 +190,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
                 </h1>
 
                 <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl">
-                  AXA Stainless Steel Sanitary Napkin Disposal Machine with a 100 napkin-per-day capacity. A push-button operated incinerator with an SS 202 / SS 304 body, built-in heating element and separate ash tray for hygienic menstrual waste management.
+                  A compact, hygienic, and energy-efficient sanitary napkin incinerator designed for schools, colleges, offices, hospitals, factories, and public facilities. Dispose of used sanitary napkins safely while promoting complete washroom hygiene.
                 </p>
 
                 {/* Rating & Starting Price Badge */}
@@ -202,7 +201,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
                   </div>
 
                   <div className="flex items-center gap-1.5 rounded-xl bg-rose-500/10 border border-rose-500/20 px-3 py-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 font-mono">
-                    <span>Stainless Steel · SS 202 / SS 304</span>
+                    <span>Starting from ₹3,800 + GST</span>
                   </div>
                 </div>
 
@@ -260,17 +259,18 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
               {/* Right Side (40%) - Interactive Product Viewer */}
               <div className="lg:col-span-5 space-y-4">
                 <div className="relative aspect-square w-full rounded-3xl border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-[#121216]/80 p-4 shadow-2xl overflow-hidden group">
-                  <Image
+                  <CldImage
                     src={galleryImages[activeGallery]}
                     alt="AXA Sanitary Napkin Disposal Machine"
                     width={800}
                     height={800}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     priority
+                    preserveTransformations
                     className="h-full w-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
-                    Model SND 100
+                    Model SND-50
                   </div>
                   <div className="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md text-white text-[10px] px-3 py-1 rounded-full font-mono">
                     Smokeless Electric Incinerator
@@ -278,8 +278,8 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
                 </div>
 
                 {/* View Angle Selector Buttons */}
-                <div className="grid grid-cols-5 gap-2">
-                  {(['main', 'front', 'left', 'side', 'angle'] as const).map((view) => (
+                <div className="grid grid-cols-4 gap-2">
+                  {(['main', 'front', 'left', 'installed'] as const).map((view) => (
                     <button
                       key={view}
                       onClick={() => setActiveGallery(view)}
@@ -296,64 +296,6 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
               </div>
 
             </div>
-          </div>
-        </section>
-
-        {/* AXA SND 100 PRODUCT DETAILS */}
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-3">
-            <article className="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-xl font-extrabold">Key features</h2>
-              <ul className="mt-4 space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
-                {[
-                  'Durable stainless steel construction',
-                  'SS 202 / SS 304 grade options',
-                  'Up to 100 napkins per day',
-                  'Easy push-button operation',
-                  'Built-in heating element',
-                  'Separate ash collection tray',
-                  'Lockable disposal chamber',
-                  'MCB On/Off switch',
-                  'Compact design for easy maintenance'
-                ].map((item) => (
-                  <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />{item}</li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-xl font-extrabold">How to operate</h2>
-              <ol className="mt-4 space-y-3 text-sm text-neutral-600 dark:text-neutral-300">
-                {[
-                  'Switch ON the machine using the MCB.',
-                  'Open the disposal chamber door.',
-                  'Place the used sanitary napkin inside.',
-                  'Close the door properly.',
-                  'Press the push button to start the cycle.',
-                  'Allow the disposal cycle to complete.',
-                  'Clean the ash tray periodically.'
-                ].map((item, index) => (
-                  <li key={item} className="flex gap-3"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-600 text-xs font-bold text-white">{index + 1}</span>{item}</li>
-                ))}
-              </ol>
-            </article>
-
-            <article className="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 dark:border-white/10 dark:bg-white/[0.03]">
-              <h2 className="text-xl font-extrabold">Safety & applications</h2>
-              <ul className="mt-4 space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
-                {[
-                  'Ensure proper electrical earthing.',
-                  'Do not insert plastic or aluminium foil.',
-                  'Clean the ash tray regularly.',
-                  'Suitable for schools and colleges.',
-                  'Suitable for hostels and PG accommodation.',
-                  'Suitable for hospitals and clinics.',
-                  'Suitable for offices and public washrooms.'
-                ].map((item) => (
-                  <li key={item} className="flex gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />{item}</li>
-                ))}
-              </ul>
-            </article>
           </div>
         </section>
 
@@ -491,29 +433,30 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 dark:text-white">
-              Technical Specifications (Model SND 100)
+              Technical Specifications (Model SND-50 Series)
             </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              Stainless steel construction with push-button operation and a separate ash collection tray.
+              Built with heavy-duty MS powder-coated steel and ceramic insulation.
             </p>
           </div>
 
           <div className="rounded-3xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#121216]/60 overflow-hidden shadow-xl">
             <div className="divide-y divide-neutral-200 dark:divide-white/10">
               {[
-                { key: 'Brand', val: 'AXA INDUSTRIES' },
-                { key: 'Model', val: 'SND 100' },
-                { key: 'Product Type', val: 'Sanitary Napkin Disposal Machine / Incinerator' },
-                { key: 'Daily Capacity', val: 'Up to 100 sanitary napkins' },
-                { key: 'Body Material', val: 'Stainless steel' },
-                { key: 'Steel Grade', val: 'SS 202 / SS 304, as selected' },
-                { key: 'Operation', val: 'Push-button operated' },
-                { key: 'Heating', val: 'Built-in heating element' },
-                { key: 'Ash Collection', val: 'Separate ash collection tray' },
-                { key: 'Disposal Chamber', val: 'Easy-access chamber with locking arrangement' },
-                { key: 'Controls', val: 'MCB On/Off switch' },
-                { key: 'Design', val: 'Compact and space-saving' },
-                { key: 'Maintenance', val: 'Easy cleaning and ash-tray maintenance' }
+                { key: 'Model Name', val: 'AXA SND 500 Sanitary Napkin & Mask Incinerator Machine' },
+                { key: 'Dimensions (LxWxH)', val: '710 x 320 x 320 mm' },
+                { key: 'Heater Power', val: '2500 Watt High-Efficiency Heater' },
+                { key: 'Weight', val: 'Approx 30 kg' },
+                { key: 'Daily Capacity', val: '500 to 800 Napkins / 2000 to 2500 Masks per Day' },
+                { key: 'Single Batch Load', val: '25 to 30 Napkins or 40 to 50 Masks at once' },
+                { key: 'Burning Time', val: '25 to 30 Minutes (Settable Cycle)' },
+                { key: 'Auto Cut-Off', val: '15 Minutes Auto Cut-Off (as required for energy saving)' },
+                { key: 'Thermal Insulation', val: '25mm Thickness Ceramic Fiber Insulation' },
+                { key: 'Temperature Display', val: 'LCD Display with Temperature & Timer Controller' },
+                { key: 'Body Material', val: 'Heavy-Duty MS Powder Coated Body' },
+                { key: 'Ash Residue', val: 'Produces Less Than 1g Ash per Napkin' },
+                { key: 'Mounting Options', val: 'Wall Mounted & Table Top Option' },
+                { key: 'Certifications', val: 'CE Approved & CPCB Norm Compliant Test Report' }
               ].map((row, idx) => (
                 <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 p-4 text-xs">
                   <span className="font-semibold text-neutral-600 dark:text-neutral-400">{row.key}</span>
@@ -646,7 +589,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
                   </div>
                   <div className="rounded-xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-white/5 p-3">
                     <p className="text-[10px] text-neutral-500 dark:text-neutral-400">Recommended Units</p>
-                    <p className="text-base font-bold text-rose-600 dark:text-rose-400">{Math.max(1, Math.ceil((femaleCount * 0.25) / 100))} Incinerator Units</p>
+                    <p className="text-base font-bold text-rose-600 dark:text-rose-400">{Math.max(1, Math.ceil((femaleCount * 0.25) / 80))} Incinerator Units</p>
                   </div>
                 </div>
               </div>
@@ -654,7 +597,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
               <div className="md:col-span-5 rounded-2xl bg-rose-500/10 border border-rose-500/20 p-6 space-y-3 text-center">
                 <h4 className="text-sm font-bold text-rose-600 dark:text-rose-400">Bulk Quotation Estimate</h4>
                 <p className="text-xs text-neutral-600 dark:text-neutral-300">
-                  For {femaleCount} users, we recommend installing {Math.max(1, Math.ceil((femaleCount * 0.25) / 100))} unit(s) of Model SND 100.
+                  For {femaleCount} users, we recommend installing {Math.max(1, Math.ceil((femaleCount * 0.25) / 80))} unit(s) of Model SND-50.
                 </p>
                 <button
                   onClick={() => setShowQuoteModal(true)}
@@ -709,7 +652,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 'AXA Industries Official Brochure.pdf',
-                'AXA-SND-100-Technical-Datasheet.pdf',
+                'Model SND-50 Technical Datasheet.pdf',
                 'Installation & User Manual.pdf',
                 'ISO 9001:2015 Certificate.pdf'
               ].map((doc, idx) => (
@@ -744,7 +687,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
             {[
               {
                 q: 'How many sanitary napkins can be disposed of per day?',
-                a: 'The AXA SND 100 is described with a daily capacity of up to 100 sanitary napkins.'
+                a: 'Model SND-50 handles 80 to 100 napkins per day with rapid high-temperature incineration cycle times.'
               },
               {
                 q: 'What is the power consumption per cycle?',
@@ -799,7 +742,7 @@ export function SanitaryDisposalB2BPage({ product }: SanitaryDisposalB2BPageProp
 
             <div className="space-y-1">
               <h3 className="text-lg font-bold text-neutral-900 dark:text-white">Request Official B2B Quotation</h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">AXA SND 100 Stainless Steel Sanitary Napkin Disposal Machine</p>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">AXA Sanitary Napkin Incinerator (Model SND-50)</p>
             </div>
 
             {quoteSubmitted ? (

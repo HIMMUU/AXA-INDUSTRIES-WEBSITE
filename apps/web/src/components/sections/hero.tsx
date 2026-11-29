@@ -64,8 +64,8 @@ const HERO_SLIDES: CarouselSlide[] = [
     heading: 'DISPOSAL',
     subheading: 'Sanitary Napkin Incinerator (SND Series)',
     caption: '03 — Model SND 100',
-    image: '/images/snd-100/snd-100-product.png',
-    slug: 'stainless-steel-sanitary-napkin-disposal-machine',
+    image: '/images/disposal-combo-transparent.png',
+    slug: 'axa-ecoburn-100-sanitary-napkin-disposal-machine',
     category: 'Thermal Waste Treatment',
     price: '₹3,800 + GST',
     badge: 'Ceramic Insulation • Auto Cut-Off Timer',
@@ -73,9 +73,21 @@ const HERO_SLIDES: CarouselSlide[] = [
     scaleClass: 'scale-[1.1] sm:scale-[1.2] lg:scale-[1.3]'
   },
   {
+    heading: 'STAINLESS SND',
+    subheading: 'Stainless Steel Sanitary Napkin Disposal Machine',
+    caption: '04 — Model SND 100',
+    image: '/images/snd-100/snd-100-product.png',
+    slug: 'stainless-steel-sanitary-napkin-disposal-machine',
+    category: 'Stainless Steel Disposal',
+    price: 'Quote on Request',
+    badge: 'SS 202 / SS 304 • Push-Button Operation • 100 Napkins/Day',
+    colorTheme: 'rose',
+    scaleClass: 'scale-[1.1] sm:scale-[1.2] lg:scale-[1.3]'
+  },
+  {
     heading: 'FEEDBACK',
     subheading: 'Smart Washroom & CSAT Feedback Terminal',
-    caption: '04 — Model Sense 3B / 10.1',
+    caption: '05 — Model Sense 3B / 10.1',
     image: 'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786303502/Studio_product_photography_creation_2K_202608100044_mcmwez.png',
     slug: 'axa-sense-10-1-touch-feedback-machine-kiosk',
     category: 'Washroom & Hygiene Automation',
