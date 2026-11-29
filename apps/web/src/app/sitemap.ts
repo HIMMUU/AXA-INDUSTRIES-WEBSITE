@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact'
   ];
   const productPages = [
+    '/products/stainless-steel-sanitary-napkin-disposal-machine',
     '/products/stainless-steel-snd-100-sanitary-napkin-disposal-machine',
     '/products/axa-autovend-50-sanitary-napkin-vending-machine',
     '/products/axa-ecoburn-100-sanitary-napkin-disposal-machine',

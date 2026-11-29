@@ -23,6 +23,15 @@ function StainlessSteelSnd100ProductPage() {
 }
 
 const products = {
+  'stainless-steel-sanitary-napkin-disposal-machine': {
+    title: 'Stainless Steel SND 100 Sanitary Napkin Disposal Machine | AXA Industries',
+    name: 'AXA Stainless Steel SND 100 Sanitary Napkin Disposal Machine',
+    description:
+      'AXA SND 100 stainless steel sanitary napkin disposal machine with SS 202 / SS 304 body options, push-button operation and up to 100 napkins per day capacity.',
+    image: '/images/snd-100/stainless-snd-100-hero.png',
+    page: StainlessSteelSnd100ProductPage,
+    canonicalSlug: 'stainless-steel-snd-100-sanitary-napkin-disposal-machine'
+  },
   'stainless-steel-snd-100-sanitary-napkin-disposal-machine': {
     title: 'Stainless Steel SND 100 Sanitary Napkin Disposal Machine | AXA Industries',
     name: 'AXA Stainless Steel SND 100 Sanitary Napkin Disposal Machine',
@@ -126,7 +135,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = products[slug as ProductSlug];
 
-  const canonical = `https://axaindustries.com/products/${slug}`;
+  const canonicalSlug = product && 'canonicalSlug' in product ? product.canonicalSlug : slug;
+  const canonical = `https://axaindustries.com/products/${canonicalSlug}`;
   if (product) {
     return {
       title: product.title,
@@ -169,7 +179,8 @@ export default async function ProductDetailPage({
   const product = products[slug as ProductSlug];
 
   if (product) {
-    const canonical = `https://axaindustries.com/products/${slug}`;
+    const canonicalSlug = 'canonicalSlug' in product ? product.canonicalSlug : slug;
+    const canonical = `https://axaindustries.com/products/${canonicalSlug}`;
     const structuredData = {
       '@context': 'https://schema.org',
       '@type': 'Product',
