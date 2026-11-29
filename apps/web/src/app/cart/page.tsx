@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
 import { formatCurrency } from '@axa/utils';
 import { Navbar } from '@/components/layout/navbar';
@@ -9,7 +10,15 @@ import { CatalogProductImage } from '@/components/products/catalog-product-image
 import { useCart } from '@/providers/cart-provider';
 
 export default function CartPage() {
-  const { items, subtotal, setQuantity, removeItem, clearCart } = useCart();
+  const { items: storedItems, subtotal: storedSubtotal, setQuantity, removeItem, clearCart } = useCart();
+  const [isCartHydrated, setIsCartHydrated] = useState(false);
+
+  useEffect(() => {
+    setIsCartHydrated(true);
+  }, []);
+
+  const items = isCartHydrated ? storedItems : [];
+  const subtotal = isCartHydrated ? storedSubtotal : 0;
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 dark:bg-[#0A0A0C] dark:text-white">
@@ -89,8 +98,8 @@ export default function CartPage() {
               <p className="mt-3 text-xs leading-relaxed text-neutral-500">
                 Final pricing, taxes, shipping and availability will be confirmed by our sales team. No payment is collected here.
               </p>
-              <Link href="/contact?cart=1" className="mt-5 flex w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-500">
-                Request a Quote
+              <Link href="/checkout" className="mt-5 flex w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-500">
+                Continue to checkout
               </Link>
               <Link href="/products" className="mt-3 block text-center text-xs font-semibold text-blue-700 hover:underline dark:text-blue-300">
                 Continue browsing

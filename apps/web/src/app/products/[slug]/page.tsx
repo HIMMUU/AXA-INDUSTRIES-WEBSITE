@@ -28,12 +28,11 @@ const products = {
     page: SanitaryVendingB2BPage
   },
   'axa-ecoburn-100-sanitary-napkin-disposal-machine': {
-    title: 'AXA Sanitary Napkin Disposal Machine | AXA Industries',
-    name: 'AXA EcoBurn 100 Sanitary Napkin Disposal Machine',
+    title: 'AXA SND 100 Stainless Steel Sanitary Napkin Disposal Machine | AXA Industries',
+    name: 'AXA SND 100 Stainless Steel Sanitary Napkin Disposal Machine',
     description:
-      'Explore AXA SND series sanitary napkin and mask incinerators, available in SND 100 to SND 600 variants with LCD temperature display and automatic cutoff.',
-    image:
-      'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458267/mainsnd_mle9pt.jpg',
+      'AXA SND 100 push-button sanitary napkin disposal machine with stainless steel SS 202 / SS 304 body, up to 100 napkins per day capacity, built-in heating element and separate ash tray.',
+    image: '/images/snd-100/snd-100-product.png',
     page: SanitaryDisposalB2BPage
   },
   'axa-sense-10-1-touch-feedback-machine-kiosk': {

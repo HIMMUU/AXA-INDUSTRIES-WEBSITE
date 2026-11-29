@@ -1,9 +1,10 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from 'react';
 import type { Product } from '@axa/types';
 
 const CART_STORAGE_KEY = 'axa-store-cart';
+const EMPTY_ITEMS: CartItem[] = [];
 
 export interface CartItem {
   productId: string;
@@ -25,6 +26,10 @@ interface CartContextValue {
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
+const listeners = new Set<() => void>();
+let cachedSerializedItems: string | null | undefined;
+let cachedItems: CartItem[] = EMPTY_ITEMS;
+let storageUnavailable = false;
 
 function isCartItem(value: unknown): value is CartItem {
   if (!value || typeof value !== 'object') return false;
@@ -54,26 +59,53 @@ function readStoredItems(): CartItem[] {
   }
 }
 
+function getStoredItems(): CartItem[] {
+  if (typeof window === 'undefined') return EMPTY_ITEMS;
+
+  try {
+    const stored = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (storageUnavailable && stored === null) return cachedItems;
+    if (stored === cachedSerializedItems) return cachedItems;
+
+    cachedSerializedItems = stored;
+    cachedItems = stored ? readStoredItems() : EMPTY_ITEMS;
+    storageUnavailable = false;
+    return cachedItems;
+  } catch {
+    storageUnavailable = true;
+    return cachedItems;
+  }
+}
+
+function subscribeToCart(listener: () => void): () => void {
+  listeners.add(listener);
+  window.addEventListener('storage', listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', listener);
+  };
+}
+
+function updateStoredItems(update: (current: CartItem[]) => CartItem[]): void {
+  const nextItems = update(getStoredItems());
+  cachedItems = nextItems;
+
+  try {
+    cachedSerializedItems = JSON.stringify(nextItems);
+    window.localStorage.setItem(CART_STORAGE_KEY, cachedSerializedItems);
+    storageUnavailable = false;
+  } catch {
+    storageUnavailable = true;
+  }
+
+  listeners.forEach((listener) => listener());
+}
+
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    setItems(readStoredItems());
-    setIsHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Cart remains usable in memory if browser storage is unavailable.
-    }
-  }, [isHydrated, items]);
+  const items = useSyncExternalStore(subscribeToCart, getStoredItems, () => EMPTY_ITEMS);
 
   const addItem = useCallback((product: Product) => {
-    setItems((current) => {
+    updateStoredItems((current) => {
       const existing = current.find((item) => item.productId === product.id);
       if (existing) {
         return current.map((item) =>
@@ -98,16 +130,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const setQuantity = useCallback((productId: string, quantity: number) => {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
-    setItems((current) =>
+    updateStoredItems((current) =>
       current.map((item) => (item.productId === productId ? { ...item, quantity } : item))
     );
   }, []);
 
   const removeItem = useCallback((productId: string) => {
-    setItems((current) => current.filter((item) => item.productId !== productId));
+    updateStoredItems((current) => current.filter((item) => item.productId !== productId));
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
+  const clearCart = useCallback(() => updateStoredItems(() => EMPTY_ITEMS), []);
 
   const value = useMemo(
     () => ({

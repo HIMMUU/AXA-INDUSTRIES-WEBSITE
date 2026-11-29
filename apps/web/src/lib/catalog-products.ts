@@ -63,8 +63,8 @@ export const catalogFallbackProducts: Product[] = [
     'AXA SND Series electric incinerators for sanitary napkins and masks, available in SND 100 to SND 600 models.',
     3800,
     {
-      url: 'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458267/mainsnd_mle9pt.jpg',
-      publicId: 'mainsnd_mle9pt'
+      url: '/images/snd-100/snd-100-product.png',
+      publicId: 'snd-100-product'
     }
   ),
   fallbackProduct(

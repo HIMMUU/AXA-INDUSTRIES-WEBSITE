@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
+import { formatCurrency } from '@axa/utils';
 import { Customer, Product } from '@axa/types';
 import {
   ShoppingBag,
@@ -193,7 +194,7 @@ export default function NewOrderPage() {
                   >
                     {products.map((p) => (
                       <option key={p.id} value={p.id}>
-                        {p.name} (${Number(p.price).toFixed(2)})
+                        {p.name} ({formatCurrency(Number(p.price))})
                       </option>
                     ))}
                   </select>
@@ -218,7 +219,7 @@ export default function NewOrderPage() {
                     />
 
                     <div className="w-24 text-right text-xs font-mono font-semibold text-white">
-                      ${(item.quantity * item.price).toFixed(2)}
+                      {formatCurrency(item.quantity * item.price)}
                     </div>
 
                     <button
@@ -251,7 +252,7 @@ export default function NewOrderPage() {
           <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
             <span className="text-xs text-neutral-400 font-medium">Calculated Order Total</span>
             <span className="text-xl font-bold text-white font-mono">
-              ${totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {formatCurrency(totalAmount)}
             </span>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { CldImage } from 'next-cloudinary';
+import Image from 'next/image';
 
 const products = [
   {
@@ -16,14 +16,13 @@ const products = [
     href: '/products/axa-autovend-50-sanitary-napkin-vending-machine'
   },
   {
-    name: 'AXA EcoBurn 100 Sanitary Napkin Disposal Machine',
+    name: 'AXA SND 100 Stainless Steel Sanitary Napkin Disposal Machine',
     category: 'Sanitary napkin disposal',
     description:
-      'A compact sanitary napkin disposal option for facilities planning a more complete washroom hygiene setup.',
-    image:
-      'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458267/mainsnd_mle9pt.jpg',
-    alt: 'AXA sanitary napkin disposal machine',
-    href: '/products/axa-ecoburn-100-sanitary-napkin-disposal-machine'
+      'A stainless steel SND 100 push-button disposal machine with up to 100 napkins per day capacity.',
+    image: '/images/snd-100/snd-100-product.png',
+    alt: 'AXA SND 100 stainless steel sanitary napkin disposal machine',
+    href: '/stainless-steel-sanitary-napkin-disposal-machine'
   }
 ];
 
@@ -50,13 +49,12 @@ export function InstitutionalProductCards() {
             className="group grid overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-xl dark:border-white/10 dark:bg-[#121216]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-stone-100 to-white p-5 dark:from-white/[0.06] dark:to-white/[0.02]">
-              <CldImage
+              <Image
                 src={product.image}
                 alt={product.alt}
                 width={900}
                 height={560}
                 sizes="(max-width: 768px) 100vw, 50vw"
-                preserveTransformations
                 loading="lazy"
                 className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
               />

@@ -62,6 +62,9 @@ export function Footer() {
                 <Link href="/sanitary-napkin-incinerator" className="hover:text-neutral-900 dark:hover:text-white transition">Sanitary Napkin Incinerators</Link>
               </li>
               <li>
+                <Link href="/stainless-steel-sanitary-napkin-disposal-machine" className="hover:text-neutral-900 dark:hover:text-white transition">Stainless Steel SND 100</Link>
+              </li>
+              <li>
                 <Link href="/menstrual-waste-management" className="hover:text-neutral-900 dark:hover:text-white transition">Institutional Waste Planning</Link>
               </li>
               <li>

@@ -18,12 +18,27 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { Public } from '../auth/decorators/public.decorator';
 import { OrderStatus } from '@axa/db';
+import { CheckoutOrderDto } from './dto/checkout-order.dto';
+import { Throttle } from '@nestjs/throttler';
 
 @ApiTags('Orders')
-@Public()
 @Controller('v1/orders')
 export class OrdersController {
   constructor(private readonly ordersService: OrdersService) {}
+
+  @Post('checkout')
+  @Public()
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Submit a checkout order request without online payment' })
+  async checkout(@Body() dto: CheckoutOrderDto) {
+    const order = await this.ordersService.createCheckoutOrder(dto);
+    return {
+      success: true,
+      message: 'Order request received. Payment has not been collected.',
+      data: order
+    };
+  }
 
   @Get()
   @ApiOperation({ summary: 'Get Paginated Order List' })

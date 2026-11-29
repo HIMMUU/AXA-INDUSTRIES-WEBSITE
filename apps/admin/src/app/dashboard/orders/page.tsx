@@ -3,6 +3,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { apiClient, apiFetch } from '@/lib/api-client';
+import { formatCurrency } from '@axa/utils';
 import { useOrdersStore } from '@/store/use-orders-store';
 import { Order, OrderStatus } from '@axa/types';
 import {
@@ -270,7 +271,7 @@ export default function OrdersDirectoryPage() {
                       {order.items?.length || 0} line item(s)
                     </td>
                     <td className="p-4 font-semibold text-white font-mono">
-                      ${Number(order.totalAmount).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                      {formatCurrency(Number(order.totalAmount))}
                     </td>
                     <td className="p-4">{getStatusBadge(order.status)}</td>
                     <td className="p-4 text-neutral-400 font-mono">

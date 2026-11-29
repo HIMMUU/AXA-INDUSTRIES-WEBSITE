@@ -258,7 +258,16 @@ export default function ProductsCataloguePage() {
                       <Link href={`/products/${p.slug}`} className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline dark:text-blue-300">
                         Details <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
-                      <AddToCartButton product={p} className="!rounded-lg !px-3 !py-2 !text-xs" />
+                      {p.id.startsWith('fallback-') ? (
+                        <Link
+                          href={`/contact?product=${encodeURIComponent(p.name)}`}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-white/5"
+                        >
+                          Request quote
+                        </Link>
+                      ) : (
+                        <AddToCartButton product={p} className="!rounded-lg !px-3 !py-2 !text-xs" />
+                      )}
                     </div>
                   </div>
                 </article>

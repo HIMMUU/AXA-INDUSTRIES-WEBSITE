@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { permanentRedirect, notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Navbar } from '@/components/layout/navbar';
@@ -237,7 +238,7 @@ const pages = {
       }
     ],
     links: [
-      { href: '/products/axa-ecoburn-100-sanitary-napkin-disposal-machine', label: 'View AXA sanitary napkin disposal product details' },
+      { href: '/stainless-steel-sanitary-napkin-disposal-machine', label: 'View the stainless steel AXA SND 100 disposal machine' },
       { href: '/sanitary-napkin-incinerator-price', label: 'Compare listed SND model prices' },
       { href: '/sanitary-waste-disposal-machine', label: 'Understand sanitary versus general waste equipment' },
       { href: '/menstrual-waste-management', label: 'Read the institutional planning guide' },
@@ -539,6 +540,34 @@ export default async function SeoLandingPage({
               </Link>
             </div>
           </header>
+
+          {landing === 'sanitary-napkin-incinerator' && (
+            <section className="grid items-center gap-8 rounded-3xl border border-rose-500/20 bg-rose-500/5 p-5 sm:p-8 lg:grid-cols-2">
+              <div className="relative aspect-square overflow-hidden rounded-2xl bg-white">
+                <Image
+                  src="/images/snd-100/snd-100-product.png"
+                  alt="AXA SND 100 stainless steel sanitary napkin disposal machine"
+                  width={800}
+                  height={800}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="h-full w-full object-contain p-4"
+                />
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-rose-600">Featured model · SND 100</p>
+                <h2 className="mt-2 text-2xl font-extrabold">Stainless Steel Sanitary Napkin Disposal Machine</h2>
+                <p className="mt-3 leading-7 text-neutral-600 dark:text-neutral-300">
+                  Push-button operation, up to 100 napkins per day, built-in heating element, separate ash tray and SS 202 / SS 304 body options.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+                  {['Stainless steel body', 'SS 202 / SS 304', 'MCB On/Off control', 'Easy ash-tray cleaning'].map((label) => (
+                    <span key={label} className="rounded-full border border-rose-500/20 bg-white px-3 py-1.5 dark:bg-white/5">{label}</span>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
 
           {landing === 'sanitary-napkin-vending-machine' && (
             <section aria-labelledby="institutional-reels-title" className="space-y-6">

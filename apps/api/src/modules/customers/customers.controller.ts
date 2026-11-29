@@ -19,10 +19,8 @@ import { UpdateCustomerDto } from './dto/update-customer.dto';
 import { CustomerQueryDto } from './dto/customer-query.dto';
 import { CreateCustomerNoteDto } from './dto/create-note.dto';
 import { BulkCustomerDto } from './dto/bulk-customer.dto';
-import { Public } from '../auth/decorators/public.decorator';
 
 @ApiTags('Customers')
-@Public()
 @Controller('v1/customers')
 export class CustomersController {
   constructor(private readonly customersService: CustomersService) {}

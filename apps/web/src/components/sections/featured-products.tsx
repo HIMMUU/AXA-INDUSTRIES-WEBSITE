@@ -91,7 +91,7 @@ export function FeaturedProductsSection() {
                 price: 3800,
                 badge: 'SND Series',
                 badgeColor: 'border-rose-500/30 bg-rose-500/10 text-rose-400',
-                img: 'https://res.cloudinary.com/j0f3i5re/image/upload/f_auto,q_auto/v1786458267/mainsnd_mle9pt.jpg'
+                img: '/images/snd-100/snd-100-product.png'
               },
               {
                 id: 'fallback-sense',

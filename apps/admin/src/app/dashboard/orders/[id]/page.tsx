@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
 import { Order, OrderStatus } from '@axa/types';
+import { formatCurrency } from '@axa/utils';
 import {
   ShoppingBag,
   ArrowLeft,
@@ -177,6 +178,25 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                 <div className="text-xs text-neutral-400">Email</div>
                 <div className="text-sm font-mono text-white mt-0.5">{order.customer?.email || 'N/A'}</div>
               </div>
+              <div className="sm:col-span-2">
+                <div className="text-xs text-neutral-400">Delivery address</div>
+                <div className="mt-0.5 text-sm text-white">
+                  {[
+                    order.customer?.addressLine1,
+                    order.customer?.addressLine2,
+                    order.customer?.city,
+                    order.customer?.state,
+                    order.customer?.postalCode,
+                    order.customer?.country
+                  ].filter(Boolean).join(', ') || order.customer?.address || 'No address provided'}
+                </div>
+              </div>
+              {order.customer?.gst && (
+                <div>
+                  <div className="text-xs text-neutral-400">GSTIN</div>
+                  <div className="mt-0.5 text-sm font-mono text-white">{order.customer.gst}</div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -192,10 +212,10 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                 <div key={item.id} className="py-3 flex items-center justify-between">
                   <div>
                     <div className="text-sm font-semibold text-white">{item.product?.name || 'Product'}</div>
-                    <div className="text-xs text-neutral-500 font-mono">Qty: {item.quantity} × ${Number(item.price).toFixed(2)}</div>
+                    <div className="text-xs text-neutral-500 font-mono">Qty: {item.quantity} × {formatCurrency(Number(item.price))}</div>
                   </div>
                   <div className="text-sm font-bold text-white font-mono">
-                    ${(item.quantity * Number(item.price)).toFixed(2)}
+                    {formatCurrency(item.quantity * Number(item.price))}
                   </div>
                 </div>
               ))}
@@ -215,15 +235,15 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
             <div className="space-y-2 text-xs">
               <div className="flex justify-between text-neutral-400">
                 <span>Subtotal</span>
-                <span className="font-mono text-white">${Number(order.totalAmount).toFixed(2)}</span>
+                <span className="font-mono text-white">{formatCurrency(Number(order.totalAmount))}</span>
               </div>
               <div className="flex justify-between text-neutral-400">
                 <span>Tax (GST)</span>
-                <span className="font-mono text-white">$0.00</span>
+                <span className="font-mono text-white">To be confirmed</span>
               </div>
               <div className="pt-3 border-t border-white/10 flex justify-between text-sm font-bold text-white">
                 <span>Grand Total</span>
-                <span className="font-mono text-blue-400">${Number(order.totalAmount).toFixed(2)}</span>
+                <span className="font-mono text-blue-400">{formatCurrency(Number(order.totalAmount))}</span>
               </div>
             </div>
           </div>
