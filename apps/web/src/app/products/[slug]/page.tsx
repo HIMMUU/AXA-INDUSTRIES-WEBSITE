@@ -8,6 +8,7 @@ import { SolidWasteIncineratorB2BPage } from '@/components/products/solid-waste-
 import type { Product } from '@axa/types';
 import { AdminProductPage } from '@/components/products/admin-product-page';
 import { getApiBaseUrl } from '@/lib/api-url';
+import { StainlessSteelSanitaryNapkinDisposalContent } from '@/app/stainless-steel-sanitary-napkin-disposal-machine/page';
 
 function SolidWaste45KwProductPage() {
   return <SolidWasteIncineratorB2BPage initialVariant="SWI4.5KW" />;
@@ -17,7 +18,19 @@ function ManualSanitaryVendingProductPage() {
   return <SanitaryVendingB2BPage initialPricingCategory="manual" />;
 }
 
+function StainlessSteelSnd100ProductPage() {
+  return <StainlessSteelSanitaryNapkinDisposalContent />;
+}
+
 const products = {
+  'stainless-steel-snd-100-sanitary-napkin-disposal-machine': {
+    title: 'Stainless Steel SND 100 Sanitary Napkin Disposal Machine | AXA Industries',
+    name: 'AXA Stainless Steel SND 100 Sanitary Napkin Disposal Machine',
+    description:
+      'AXA SND 100 stainless steel sanitary napkin disposal machine with SS 202 / SS 304 body options, push-button operation and up to 100 napkins per day capacity.',
+    image: '/images/snd-100/stainless-snd-100-hero.png',
+    page: StainlessSteelSnd100ProductPage
+  },
   'axa-autovend-50-sanitary-napkin-vending-machine': {
     title: 'AXA AutoVend 50 Sanitary Napkin Vending Machine | AXA Industries',
     name: 'AXA AutoVend 50 Sanitary Napkin Vending Machine',

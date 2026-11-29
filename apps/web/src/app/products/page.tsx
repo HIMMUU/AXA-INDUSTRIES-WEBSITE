@@ -250,7 +250,7 @@ export default function ProductsCataloguePage() {
                     <div>
                       <span className="text-[10px] uppercase font-bold text-neutral-500 block">Indicative Price · Excl. GST</span>
                       <span className="text-sm font-extrabold text-neutral-900 dark:text-white">
-                        {formatCurrency(p.price)}
+                        {p.id === 'fallback-stainless-snd-100' ? 'Quote on Request' : formatCurrency(p.price)}
                       </span>
                     </div>
 

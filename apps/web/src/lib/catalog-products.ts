@@ -32,6 +32,18 @@ function fallbackProduct(
 
 export const catalogFallbackProducts: Product[] = [
   fallbackProduct(
+    'fallback-stainless-snd-100',
+    'AXA Stainless Steel SND 100 Sanitary Napkin Disposal Machine',
+    'stainless-steel-snd-100-sanitary-napkin-disposal-machine',
+    'Stainless steel push-button sanitary napkin disposal machine with up to 100 napkins per day capacity.',
+    'AXA SND 100 stainless steel sanitary napkin disposal machine with SS 202 / SS 304 body options, built-in heating element and separate ash collection tray.',
+    0,
+    {
+      url: '/images/snd-100/stainless-snd-100-hero.png',
+      publicId: 'stainless-snd-100-hero'
+    }
+  ),
+  fallbackProduct(
     'fallback-autovend-50',
     'AXA AutoVend 50 Sanitary Napkin Vending Machine',
     'axa-autovend-50-sanitary-napkin-vending-machine',

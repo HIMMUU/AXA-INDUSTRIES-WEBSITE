@@ -23,6 +23,15 @@ const products = [
     image: '/images/snd-100/stainless-snd-100-hero.png',
     alt: 'AXA SND 100 stainless steel sanitary napkin disposal machine',
     href: '/stainless-steel-sanitary-napkin-disposal-machine'
+  },
+  {
+    name: 'AXA SND 100 Stainless Steel Disposal Machine',
+    category: 'Stainless steel disposal',
+    description:
+      'View the separate stainless-steel SND 100 product page with specifications, operation and applications.',
+    image: '/images/snd-100/stainless-snd-100-hero.png',
+    alt: 'AXA stainless steel SND 100 sanitary napkin disposal machine',
+    href: '/products/stainless-steel-snd-100-sanitary-napkin-disposal-machine'
   }
 ];
 

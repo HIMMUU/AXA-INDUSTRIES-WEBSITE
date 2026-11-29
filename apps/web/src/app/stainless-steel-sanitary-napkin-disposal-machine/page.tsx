@@ -149,7 +149,7 @@ const structuredData = {
   ]
 };
 
-export default function StainlessSteelSanitaryNapkinDisposalPage() {
+export function StainlessSteelSanitaryNapkinDisposalContent() {
   return (
     <div className="min-h-screen bg-white text-neutral-950 dark:bg-[#0A0A0C] dark:text-white">
       <Navbar />
@@ -174,6 +174,9 @@ export default function StainlessSteelSanitaryNapkinDisposalPage() {
                 ))}
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
+                <Link href="/products/stainless-steel-snd-100-sanitary-napkin-disposal-machine" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-rose-600 px-5 py-3 text-sm font-bold text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-white/5">
+                  View Product Page
+                </Link>
                 <Link href="#enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-bold text-white hover:bg-rose-500">
                   Request SND 100 Quote <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -266,4 +269,8 @@ export default function StainlessSteelSanitaryNapkinDisposalPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
     </div>
   );
+}
+
+export default function StainlessSteelSanitaryNapkinDisposalPage() {
+  return <StainlessSteelSanitaryNapkinDisposalContent />;
 }

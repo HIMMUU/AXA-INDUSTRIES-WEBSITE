@@ -207,7 +207,9 @@ export function FeaturedProductsSection() {
                 </div>
 
                 <div className="pt-4 border-t border-neutral-200 dark:border-white/10 mt-4 flex items-center justify-between">
-                  <span className="text-xs font-bold text-neutral-900 dark:text-white font-mono">{formatCurrency(p.price)} + GST</span>
+                  <span className="text-xs font-bold text-neutral-900 dark:text-white font-mono">
+                    {p.id === 'fallback-stainless-snd-100' ? 'Quote on Request' : `${formatCurrency(p.price)} + GST`}
+                  </span>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300">
                     View Specs <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                   </span>
