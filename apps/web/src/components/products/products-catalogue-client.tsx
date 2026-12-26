@@ -65,7 +65,7 @@ function NewProductCard({ product }: { product: NewProductData }) {
         href={`/products/${product.slug}`}
         prefetch={true}
         aria-label={`View ${product.name}`}
-        className="relative mb-4 flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-200/80 bg-gradient-to-b from-stone-100/90 via-stone-50 to-white p-3 dark:border-white/10 dark:from-white/[0.06] dark:to-white/[0.02]"
+        className="relative mb-4 flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-3 dark:border-white/15"
       >
         {heroImg && (
           <Image
@@ -399,7 +399,7 @@ export function ProductsCatalogueClient() {
                     href={`/products/${p.slug}`}
                     prefetch={true}
                     aria-label={`View ${p.name}`}
-                    className="relative mb-4 flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-200/80 bg-gradient-to-b from-stone-100/90 via-stone-50 to-white p-3 dark:border-white/10 dark:from-white/[0.06] dark:to-white/[0.02]"
+                    className="relative mb-4 flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-3 dark:border-white/15"
                   >
                     <CatalogProductImage
                       src={getCloudinaryProductImageUrl(p)}

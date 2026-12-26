@@ -179,7 +179,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_1_1',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300062/axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-1.jpg',
         publicId: 'axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-1',
         file: 'axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-1.jpg',
         alt: 'AXA 2-in-1 sanitary napkin vending and incinerator combo machine front view',
@@ -187,7 +187,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_1_2',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300063/axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-2.jpg',
         publicId: 'axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-2',
         file: 'axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-2.jpg',
         alt: 'Wall-mounted sanitary napkin vending and disposal combo machine by AXA Industries',
@@ -195,7 +195,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_1_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300065/axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-3.jpg',
         publicId: 'axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-3',
         file: 'axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-3.jpg',
         alt: 'AXA combo machine digital display and coin operation',
@@ -203,7 +203,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_1_4',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300069/axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-4.jpg',
         publicId: 'axa-products/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine/axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-4',
         file: 'axa-2-in-1-sanitary-napkin-vending-incinerator-combo-machine-4.jpg',
         alt: 'Pink powder-coated sanitary napkin vending incinerator combo machine side view',
@@ -311,7 +311,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_2_1',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300073/axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-1.jpg',
         publicId: 'axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-1',
         file: 'voltas-40-80-fss-80-litre-water-cooler-1.jpg',
         alt: 'Voltas 40/80 FSS 80 litre commercial water cooler front view',
@@ -319,7 +319,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_2_2',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300075/axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-2.jpg',
         publicId: 'axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-2',
         file: 'voltas-40-80-fss-80-litre-water-cooler-2.jpg',
         alt: 'Voltas 80 litre SS 304 water cooler with two stainless steel taps',
@@ -327,7 +327,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_2_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300077/axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-3.jpg',
         publicId: 'axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-3',
         file: 'voltas-40-80-fss-80-litre-water-cooler-3.jpg',
         alt: 'Commercial water cooler for office and school by Voltas',
@@ -335,7 +335,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_2_4',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300082/axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-4.jpg',
         publicId: 'axa-products/voltas-40-80-fss-80-litre-water-cooler/voltas-40-80-fss-80-litre-water-cooler-4',
         file: 'voltas-40-80-fss-80-litre-water-cooler-4.jpg',
         alt: 'Voltas 40/80 water cooler side view supplied by AXA Industries',
@@ -439,7 +439,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_3_1',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300085/axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-1.jpg',
         publicId: 'axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-1',
         file: 'voltas-60-120-fss-120-litre-water-cooler-1.jpg',
         alt: 'Voltas 60/120 FSS 120 litre commercial water cooler front view',
@@ -447,7 +447,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_3_2',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300087/axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-2.jpg',
         publicId: 'axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-2',
         file: 'voltas-60-120-fss-120-litre-water-cooler-2.jpg',
         alt: 'Voltas 120 litre SS 304 water cooler with two faucets',
@@ -455,7 +455,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_3_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300089/axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-3.jpg',
         publicId: 'axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-3',
         file: 'voltas-60-120-fss-120-litre-water-cooler-3.jpg',
         alt: 'High capacity commercial water cooler for institutions',
@@ -464,7 +464,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         thumbnailOnly: true
       },
       {
-        url: 'CLOUDINARY_URL_3_4',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300090/axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-4.jpg',
         publicId: 'axa-products/voltas-60-120-fss-120-litre-water-cooler/voltas-60-120-fss-120-litre-water-cooler-4',
         file: 'voltas-60-120-fss-120-litre-water-cooler-4.jpg',
         alt: 'Voltas 60/120 water cooler side view supplied by AXA Industries',
@@ -567,23 +567,23 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_4_1',
-        publicId: 'axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-1',
-        file: 'voltas-60-80-fss-80-litre-water-cooler-1.jpg',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300093/axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-2.jpg',
+        publicId: 'axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-2',
+        file: 'voltas-60-80-fss-80-litre-water-cooler-2.jpg',
         alt: 'Voltas 60/80 FSS 80 litre fast cooling water cooler front view',
         width: 1600,
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_4_2',
-        publicId: 'axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-2',
-        file: 'voltas-60-80-fss-80-litre-water-cooler-2.jpg',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300092/axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-1.jpg',
+        publicId: 'axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-1',
+        file: 'voltas-60-80-fss-80-litre-water-cooler-1.jpg',
         alt: 'Voltas 80 litre SS 304 water cooler with stainless steel taps',
         width: 1600,
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_4_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300094/axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-3.jpg',
         publicId: 'axa-products/voltas-60-80-fss-80-litre-water-cooler/voltas-60-80-fss-80-litre-water-cooler-3',
         file: 'voltas-60-80-fss-80-litre-water-cooler-3.jpg',
         alt: 'Fast cooling commercial water cooler for schools and offices',
@@ -684,7 +684,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_5_1',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300095/axa-products/voltas-150-150-fss-150-litre-water-cooler/voltas-150-150-fss-150-litre-water-cooler-1.jpg',
         publicId: 'axa-products/voltas-150-150-fss-150-litre-water-cooler/voltas-150-150-fss-150-litre-water-cooler-1',
         file: 'voltas-150-150-fss-150-litre-water-cooler-1.jpg',
         alt: 'Voltas 150/150 FSS 150 litre heavy duty water cooler front view',
@@ -692,7 +692,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_5_2',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300096/axa-products/voltas-150-150-fss-150-litre-water-cooler/voltas-150-150-fss-150-litre-water-cooler-2.jpg',
         publicId: 'axa-products/voltas-150-150-fss-150-litre-water-cooler/voltas-150-150-fss-150-litre-water-cooler-2',
         file: 'voltas-150-150-fss-150-litre-water-cooler-2.jpg',
         alt: 'Voltas 150 litre SS 304 water cooler with heavy duty taps',
@@ -700,7 +700,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_5_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300098/axa-products/voltas-150-150-fss-150-litre-water-cooler/voltas-150-150-fss-150-litre-water-cooler-3.jpg',
         publicId: 'axa-products/voltas-150-150-fss-150-litre-water-cooler/voltas-150-150-fss-150-litre-water-cooler-3',
         file: 'voltas-150-150-fss-150-litre-water-cooler-3.jpg',
         alt: 'Industrial commercial water cooler for factories and canteens',
@@ -801,7 +801,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_6_1',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300100/axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-1.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-1',
         file: 'axa-sanitary-napkin-vending-machine-60-pads-1.jpg',
         alt: 'AXA 60 pad sanitary napkin vending machine front view',
@@ -809,7 +809,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_6_2',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300102/axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-2.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-2',
         file: 'axa-sanitary-napkin-vending-machine-60-pads-2.jpg',
         alt: 'Automatic coin operated sanitary napkin dispenser with viewing window',
@@ -817,7 +817,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_6_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300104/axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-3.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-3',
         file: 'axa-sanitary-napkin-vending-machine-60-pads-3.jpg',
         alt: 'White and pink floral sanitary napkin vending machine wall mounted',
@@ -825,7 +825,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_6_4',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300105/axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-4.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-60-pads/axa-sanitary-napkin-vending-machine-60-pads-4',
         file: 'axa-sanitary-napkin-vending-machine-60-pads-4.jpg',
         alt: 'AXA sanitary napkin vending machine 60 pads side view',
@@ -931,7 +931,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_7_1',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300107/axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-1.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-1',
         file: 'axa-sanitary-napkin-vending-machine-100-pads-1.jpg',
         alt: 'AXA 100 pad sanitary napkin vending machine front view',
@@ -939,7 +939,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_7_2',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300108/axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-2.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-2',
         file: 'axa-sanitary-napkin-vending-machine-100-pads-2.jpg',
         alt: 'High capacity automatic sanitary napkin dispenser twin viewing windows',
@@ -947,7 +947,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_7_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300109/axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-3.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-3',
         file: 'axa-sanitary-napkin-vending-machine-100-pads-3.jpg',
         alt: 'Pink floral sanitary napkin vending machine with lockable storage',
@@ -955,7 +955,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_7_4',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300110/axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-4.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-4',
         file: 'axa-sanitary-napkin-vending-machine-100-pads-4.jpg',
         alt: 'AXA 100 pads vending machine digital display',
@@ -963,7 +963,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_7_5',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300112/axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-5.jpg',
         publicId: 'axa-products/axa-sanitary-napkin-vending-machine-100-pads/axa-sanitary-napkin-vending-machine-100-pads-5',
         file: 'axa-sanitary-napkin-vending-machine-100-pads-5.jpg',
         alt: 'Sanitary napkin vending machine with first aid box by AXA Industries',
@@ -1064,7 +1064,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
     ],
     images: [
       {
-        url: 'CLOUDINARY_URL_8_1',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300119/axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-1.jpg',
         publicId: 'axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-1',
         file: 'axa-cigarette-vending-machine-1.jpg',
         alt: 'AXA cigarette vending machine red and black steel dispenser',
@@ -1072,7 +1072,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_8_2',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300120/axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-2.jpg',
         publicId: 'axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-2',
         file: 'axa-cigarette-vending-machine-2.jpg',
         alt: 'Automated cigarette vending machine with UPI payment front view',
@@ -1080,7 +1080,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_8_3',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300122/axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-3.jpg',
         publicId: 'axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-3',
         file: 'axa-cigarette-vending-machine-3.jpg',
         alt: 'Single stick and box cigarette dispenser machine by AXA Industries',
@@ -1088,7 +1088,7 @@ export const NEW_PRODUCTS: NewProductData[] = [
         height: 1600
       },
       {
-        url: 'CLOUDINARY_URL_8_4',
+        url: 'https://res.cloudinary.com/j0f3i5re/image/upload/v1798300124/axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-4.jpg',
         publicId: 'axa-products/axa-cigarette-vending-machine/axa-cigarette-vending-machine-4',
         file: 'axa-cigarette-vending-machine-4.jpg',
         alt: 'Heavy duty steel cigarette vending machine side view',

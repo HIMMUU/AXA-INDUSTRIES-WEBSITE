@@ -293,7 +293,7 @@ export function CatalogProductDetailPage({ product }: { product: NewProductData 
               onKeyDown={handleGalleryKeyDown}
               aria-label={`${product.name} image gallery`}
             >
-              <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-stone-200 bg-gradient-to-b from-stone-100/90 via-stone-50 to-white p-4 shadow-xl dark:border-white/10 dark:from-white/[0.06] dark:via-white/[0.03] dark:to-white/[0.02] sm:p-6">
+              <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-stone-200 bg-white p-4 shadow-xl dark:border-white/15 sm:p-6">
                 {activeImage && (
                   <Image
                     key={activeImage.publicId}
@@ -351,10 +351,10 @@ export function CatalogProductDetailPage({ product }: { product: NewProductData 
                       aria-selected={isActive}
                       aria-label={`View image ${idx + 1}: ${img.alt}`}
                       onClick={() => setActiveIndex(idx)}
-                      className={`relative aspect-square overflow-hidden rounded-2xl border bg-gradient-to-b from-stone-100/90 to-white p-1.5 transition focus-visible:outline-none focus-visible:ring-2 dark:from-white/[0.06] dark:to-white/[0.02] ${
+                      className={`relative aspect-square overflow-hidden rounded-2xl border bg-white p-1.5 transition focus-visible:outline-none focus-visible:ring-2 ${
                         isActive
                           ? styles.thumbActive
-                          : 'border-stone-200 opacity-80 hover:opacity-100 dark:border-white/10'
+                          : 'border-stone-200 opacity-80 hover:opacity-100 dark:border-white/15'
                       } ${styles.focusRing}`}
                     >
                       <Image

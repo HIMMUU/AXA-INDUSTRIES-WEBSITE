@@ -69,7 +69,7 @@ export function CommercialExpansionSection() {
                 href={`/products/${product.slug}`}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-xl dark:border-white/10 dark:bg-[#121216]"
               >
-                <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-stone-200/80 bg-gradient-to-b from-stone-100/90 via-stone-50 to-white p-4 dark:border-white/10 dark:from-white/[0.06] dark:to-white/[0.02]">
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-4 dark:border-white/15">
                   {heroImg && (
                     <Image
                       src={buildCloudinaryProductUrl(heroImg.url, 600)}
