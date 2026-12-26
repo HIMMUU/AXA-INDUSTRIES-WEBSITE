@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { NEW_PRODUCTS } from '@/lib/new-products-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -25,7 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/products/axa-swi-3kw-solid-waste-incinerator',
     '/products/axa-thermal-destroyer-100-solid-waste-incinerator',
     '/products/axa-cloth-bag-vending-machine-eco-dispenser',
-    '/products/manual-sanitary-napkin-vending-machine'
+    '/products/manual-sanitary-napkin-vending-machine',
+    ...NEW_PRODUCTS.map((p) => `/products/${p.slug}`)
   ];
 
   return [
@@ -39,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `https://axaindustries.com${path}`,
       lastModified: now,
       changeFrequency: 'weekly' as const,
-      priority: 0.8
+      priority: 0.85
     }))
   ];
 }

@@ -7,8 +7,14 @@ import { FeedbackMachineB2BPage } from '@/components/products/feedback-machine-b
 import { SolidWasteIncineratorB2BPage } from '@/components/products/solid-waste-incinerator-b2b-page';
 import type { Product } from '@axa/types';
 import { AdminProductPage } from '@/components/products/admin-product-page';
+import { CatalogProductDetailPage } from '@/components/products/catalog-product-detail-page';
 import { getApiBaseUrl } from '@/lib/api-url';
 import { StainlessSteelSanitaryNapkinDisposalContent } from '@/app/stainless-steel-sanitary-napkin-disposal-machine/page';
+import {
+  NEW_PRODUCTS,
+  NEW_PRODUCTS_BY_SLUG,
+  buildCloudinaryProductUrl
+} from '@/lib/new-products-data';
 
 function SolidWaste45KwProductPage() {
   return <SolidWasteIncineratorB2BPage initialVariant="SWI4.5KW" />;
@@ -107,7 +113,10 @@ type ProductSlug = keyof typeof products;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return Object.keys(products).map((slug) => ({ slug }));
+  return [
+    ...Object.keys(products).map((slug) => ({ slug })),
+    ...NEW_PRODUCTS.map(({ slug }) => ({ slug }))
+  ];
 }
 
 async function getPublishedProduct(slug: string): Promise<Product | null> {
@@ -133,6 +142,54 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const newProduct = NEW_PRODUCTS_BY_SLUG.get(slug);
+  if (newProduct) {
+    const canonical = `https://axaindustries.com/products/${newProduct.slug}`;
+    const heroImage = newProduct.images.find((img) => !img.thumbnailOnly) ?? newProduct.images[0];
+    const heroImageUrl = heroImage ? buildCloudinaryProductUrl(heroImage.url, 1200) : undefined;
+    return {
+      title: newProduct.seo.title,
+      description: newProduct.seo.metaDescription,
+      alternates: { canonical },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-image-preview': 'large',
+          'max-snippet': -1
+        }
+      },
+      openGraph: {
+        title: newProduct.seo.title,
+        description: newProduct.seo.metaDescription,
+        url: canonical,
+        type: 'website',
+        siteName: 'AXA Industries',
+        locale: 'en_IN',
+        ...(heroImageUrl
+          ? {
+              images: [
+                {
+                  url: heroImageUrl,
+                  width: 1200,
+                  height: heroImage.height === 1600 && heroImage.width === 1200 ? 1600 : 1200,
+                  alt: heroImage.alt
+                }
+              ]
+            }
+          : {})
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: newProduct.seo.title,
+        description: newProduct.seo.metaDescription,
+        ...(heroImageUrl ? { images: [heroImageUrl] } : {})
+      }
+    };
+  }
+
   const product = products[slug as ProductSlug];
 
   const canonicalSlug = product && 'canonicalSlug' in product ? product.canonicalSlug : slug;
@@ -176,6 +233,75 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const newProduct = NEW_PRODUCTS_BY_SLUG.get(slug);
+  if (newProduct) {
+    const canonical = `https://axaindustries.com/products/${newProduct.slug}`;
+    const structuredData = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Product',
+          '@id': `${canonical}#product`,
+          name: newProduct.name,
+          description: newProduct.seo.metaDescription,
+          image: newProduct.images.map((img) =>
+            buildCloudinaryProductUrl(img.url, img.thumbnailOnly ? 600 : 1200)
+          ),
+          category: newProduct.category,
+          brand: {
+            '@type': 'Brand',
+            name: newProduct.brand
+          },
+          additionalProperty: newProduct.specs.map((spec) => ({
+            '@type': 'PropertyValue',
+            name: spec.label,
+            value: spec.value
+          })),
+          url: canonical
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonical}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://axaindustries.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Products', item: 'https://axaindustries.com/products' },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: newProduct.category,
+              item: `https://axaindustries.com/products#${newProduct.categorySlug}`
+            },
+            { '@type': 'ListItem', position: 4, name: newProduct.name, item: canonical }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${canonical}#faq`,
+          mainEntity: newProduct.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a
+            }
+          }))
+        }
+      ]
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c')
+          }}
+        />
+        <CatalogProductDetailPage product={newProduct} />
+      </>
+    );
+  }
+
   const product = products[slug as ProductSlug];
 
   if (product) {

@@ -193,7 +193,7 @@ export function FeaturedProductsSection() {
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute top-3 right-3 rounded-lg bg-black/70 px-2.5 py-1 text-[10px] font-bold text-white font-mono backdrop-blur-md">
-                    {formatCurrency(p.price)} + GST
+                    {p.id === 'fallback-stainless-snd-100' || Number(p.price) === 0 ? 'Request Quote' : `${formatCurrency(p.price)} + GST`}
                   </span>
                 </div>
 
@@ -208,7 +208,7 @@ export function FeaturedProductsSection() {
 
                 <div className="pt-4 border-t border-neutral-200 dark:border-white/10 mt-4 flex items-center justify-between">
                   <span className="text-xs font-bold text-neutral-900 dark:text-white font-mono">
-                    {p.id === 'fallback-stainless-snd-100' ? 'Quote on Request' : `${formatCurrency(p.price)} + GST`}
+                    {p.id === 'fallback-stainless-snd-100' || Number(p.price) === 0 ? 'Quote on Request' : `${formatCurrency(p.price)} + GST`}
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300">
                     View Specs <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />

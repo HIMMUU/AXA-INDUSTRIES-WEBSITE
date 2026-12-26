@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { HeroSection } from '@/components/sections/hero';
 import { TrustedBySection } from '@/components/sections/trusted-by';
 import { FeaturedProductsSection } from '@/components/sections/featured-products';
+import { CommercialExpansionSection } from '@/components/sections/commercial-expansion-section';
 import { WhyChooseUsSection } from '@/components/sections/why-choose-us';
 import { StatsCounterSection } from '@/components/sections/stats-counter';
 import { ProcessStepsSection } from '@/components/sections/process-steps';
@@ -88,6 +89,7 @@ export default function HomePage() {
         </section>
         <TrustedBySection />
         <FeaturedProductsSection />
+        <CommercialExpansionSection />
         <WhyChooseUsSection />
         <StatsCounterSection />
         <ProcessStepsSection />
