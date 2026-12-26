@@ -84,7 +84,9 @@ const HERO_SLIDES: CarouselSlide[] = [
     price: 'Quote on Request',
     badge: 'SS 202 / SS 304 • Push-Button Operation • 100 Napkins/Day',
     colorTheme: 'rose',
-    scaleClass: 'scale-[1.1] sm:scale-[1.2] lg:scale-[1.3]'
+    scaleClass: 'scale-[0.76] sm:scale-[0.82] lg:scale-[0.86]',
+    width: 768,
+    height: 1152
   },
   {
     heading: 'FEEDBACK',
@@ -132,7 +134,7 @@ const HERO_SLIDES: CarouselSlide[] = [
     price: 'Quote on Request',
     badge: '60 L/hr Cooling • 120 L SS 304 Tank • 1-Year On-Site Warranty',
     colorTheme: 'blue',
-    scaleClass: 'scale-[1.02] sm:scale-[1.06] lg:scale-[1.1]',
+    scaleClass: 'scale-[0.74] sm:scale-[0.8] lg:scale-[0.84]',
     width: 700,
     height: 1200
   },
